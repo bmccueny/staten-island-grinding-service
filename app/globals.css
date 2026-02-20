@@ -1,0 +1,148 @@
+@import "tailwindcss";
+
+:root {
+  --bg:        #0A0A0A;
+  --bg-2:      #111111;
+  --bg-3:      #1A1A1A;
+  --border:    #282828;
+  --text:      #F0F0F0;
+  --text-2:    #888888;
+  --text-3:    #444444;
+  --accent:    #F97316;
+  --accent-dim:#7C3A0F;
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html { scroll-behavior: smooth; }
+
+body {
+  background: var(--bg);
+  color: var(--text);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* ── Responsive section padding ── */
+.sec {
+  padding: 64px 20px;
+}
+@media (min-width: 768px) {
+  .sec { padding: 100px 40px; }
+}
+
+/* ── Max-width wrappers ── */
+.inner     { max-width: 1200px; margin: 0 auto; }
+.inner-sm  { max-width: 800px;  margin: 0 auto; }
+
+/* ── Auto-fit grids ── */
+/* 3-col with border-gap trick */
+.grid-3 {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 1px;
+  background-color: var(--border);
+}
+@media (min-width: 560px) {
+  .grid-3 { grid-template-columns: repeat(2, 1fr); }
+}
+@media (min-width: 900px) {
+  .grid-3 { grid-template-columns: repeat(3, 1fr); }
+}
+
+/* 2-col (About, Contact outer) */
+.grid-2col {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 48px;
+}
+@media (min-width: 900px) {
+  .grid-2col {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 80px;
+  }
+}
+
+/* Process 3-steps */
+.grid-steps {
+  display: grid;
+  grid-template-columns: 1fr;
+  border-top: 1px solid var(--border);
+}
+@media (min-width: 768px) {
+  .grid-steps { grid-template-columns: repeat(3, 1fr); }
+}
+
+/* Form name+phone row */
+.form-row {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 16px;
+}
+@media (min-width: 560px) {
+  .form-row { grid-template-columns: 1fr 1fr; }
+}
+
+/* ── Navbar responsive display ── */
+.nav-links {
+  display: none;
+  gap: 32px;
+  list-style: none;
+  align-items: center;
+}
+@media (min-width: 768px) {
+  .nav-links { display: flex; }
+}
+
+.nav-cta {
+  display: none;
+}
+@media (min-width: 768px) {
+  .nav-cta { display: inline-block; }
+}
+
+.nav-hamburger {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+@media (min-width: 768px) {
+  .nav-hamburger { display: none; }
+}
+
+/* ── Hero accent line — hidden on mobile ── */
+.hero-line {
+  display: none;
+}
+@media (min-width: 768px) {
+  .hero-line {
+    display: block;
+    position: absolute;
+    left: 40px;
+    top: 120px;
+    bottom: 80px;
+    width: 2px;
+    background-color: var(--accent);
+    opacity: 0.5;
+  }
+}
+
+/* ── Scroll indicator ── */
+.scroll-indicator {
+  display: none;
+}
+@media (min-width: 768px) {
+  .scroll-indicator {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 8px;
+    position: absolute;
+    bottom: 40px;
+    right: 40px;
+  }
+}
